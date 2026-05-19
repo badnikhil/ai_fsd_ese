@@ -16,6 +16,11 @@ app.use("/api/complaints", complaintsRoute);
 app.use("/api/ai", aiRoute);
 app.use("/api/users", usersRoute);
 
+// Health check endpoint for Render deployment
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "OK", message: "Backend is running successfully" });
+});
+
 const PORT = process.env.PORT || 5000;
 
 mongoose
